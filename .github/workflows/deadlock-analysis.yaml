@@ -25,10 +25,10 @@ jobs:
 
       # ─── Pull images ────────────────────────────────────────────────────────
       - name: Pull predlock-extractor image
-        run: docker pull ${{ secrets.DOCKERHUB_USERNAME }}/predlock-extractor@sha256:8c526378c9928d21571238225666931f5db9c0565e3ab0be5dd1b0f3b36596a9
+        run: docker pull ${{ secrets.DOCKERHUB_USERNAME }}/predlock-extractor:v1.4
 
       - name: Pull deadlock-analyzer image
-        run: docker pull ${{ secrets.DOCKERHUB_USERNAME }}/deadlock-analyzer:latest
+        run: docker pull ${{ secrets.DOCKERHUB_USERNAME }}/deadlock-analyzer:v1.2
 
       # ─── Phase: Extract SQL operations from project source ──────────────────
       - name: Run predlock-extractor
@@ -38,7 +38,7 @@ jobs:
           docker run --rm \
             -v ${{ github.workspace }}:/project/src/main/java:ro \
             -v ${{ github.workspace }}/pipeline-output/traces:/output \
-            ${{ secrets.DOCKERHUB_USERNAME }}/predlock-extractor:latest \
+            ${{ secrets.DOCKERHUB_USERNAME }}/predlock-extractor:v1.4 \
             /project/src/main/java \
             /output/deadlock-analyzer-input.json
 
@@ -58,7 +58,7 @@ jobs:
           docker run --rm \
             -v ${{ github.workspace }}/pipeline-output/traces:/traces \
             -v ${{ github.workspace }}/pipeline-output/reports:/reports \
-            ${{ secrets.DOCKERHUB_USERNAME }}/deadlock-analyzer:latest \
+            ${{ secrets.DOCKERHUB_USERNAME }}/deadlock-analyzer:v1.2 \
             --traces /traces \
             --output /reports \
             --format both \
